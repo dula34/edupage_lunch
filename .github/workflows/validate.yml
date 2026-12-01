@@ -4,30 +4,43 @@ on:
   push:
   pull_request:
   schedule:
-    - cron: "0 3 * * 1"
+    - cron: "0 0 * * *"
   workflow_dispatch:
 
-jobs:
-  hassfest:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: home-assistant/actions/hassfest@master
+permissions: {}
 
-  hacs:
+jobs:
+  validate-hacs:
+    name: HACS validation
     runs-on: ubuntu-latest
     steps:
-      - uses: hacs/action@main
+      - name: HACS validation
+        uses: hacs/action@main
         with:
           category: integration
-          ignore: brands
 
-  tests:
+  validate-hassfest:
+    name: Hassfest validation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Hassfest validation
+        uses: home-assistant/actions/hassfest@master
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - run: pip install -r requirements_test.txt
-      - run: pytest -q
+      - name: Install dependencies
+        run: pip install -r requirements_test.txt
+      - name: Run tests
+        run: pytest -q

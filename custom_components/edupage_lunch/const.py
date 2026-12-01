@@ -28,10 +28,22 @@ MEAL_LUNCH: Final = "lunch"
 MEAL_AFTERNOON_SNACK: Final = "afternoon_snack"
 MEAL_KINDS: Final = (MEAL_SNACK, MEAL_LUNCH, MEAL_AFTERNOON_SNACK)
 
-MEAL_LABELS_SK: Final = {
-    MEAL_SNACK: "Desiata",
-    MEAL_LUNCH: "Obed",
-    MEAL_AFTERNOON_SNACK: "Olovrant",
+# Calendar event texts per Home Assistant language (fallback: "en").
+CALENDAR_TEXTS: Final = {
+    "en": {
+        MEAL_SNACK: "Snack",
+        MEAL_LUNCH: "Lunch",
+        MEAL_AFTERNOON_SNACK: "Afternoon snack",
+        "signed_off": "signed off",
+        "allergens": "allergens",
+    },
+    "sk": {
+        MEAL_SNACK: "Desiata",
+        MEAL_LUNCH: "Obed",
+        MEAL_AFTERNOON_SNACK: "Olovrant",
+        "signed_off": "odhlásený",
+        "allergens": "alergény",
+    },
 }
 
 SERVICE_ORDER_MEAL: Final = "order_meal"

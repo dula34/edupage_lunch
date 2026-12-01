@@ -167,33 +167,33 @@ async def test_entities(hass: HomeAssistant, fake_api) -> None:
     states = {s.entity_id: s for s in hass.states.async_all()}
     print("\n".join(f"{k} = {v.state}" for k, v in sorted(states.items())))
 
-    today_lunch = states["sensor.jedalen_skola_lunch_today"]
+    today_lunch = states["sensor.edupage_skola_lunch_today"]
     if today.weekday() < 5:
         assert today_lunch.state == "Paradajková polievka | Kurací rezeň, zemiaky"
         assert today_lunch.attributes["ordered_menu"] == "A"
         assert today_lunch.attributes["served_from"] == "11:30"
         assert today_lunch.attributes["notes"] == ["Krajina pôvodu mäsa: EU"]
 
-    assert states["sensor.jedalen_skola_next_lunch"].state not in ("unknown", "unavailable")
+    assert states["sensor.edupage_skola_next_lunch"].state not in ("unknown", "unavailable")
 
     cal = [s for k, s in states.items() if k.startswith("calendar.")]
     assert len(cal) == 1
 
-    assert int(states["sensor.jedalen_skola_menu_overview"].state) >= 4
+    assert int(states["sensor.edupage_skola_menu_overview"].state) >= 4
 
     start = dt_util.start_of_local_day()
     resp = await hass.services.async_call(
         "calendar",
         "get_events",
-        {"entity_id": "calendar.jedalen_skola_menu",
+        {"entity_id": "calendar.edupage_skola_menu",
          "start_date_time": start.isoformat(),
          "end_date_time": (start + timedelta(days=7)).isoformat()},
         blocking=True,
         return_response=True,
     )
-    events = resp["calendar.jedalen_skola_menu"]["events"]
+    events = resp["calendar.edupage_skola_menu"]["events"]
     assert len(events) >= 4
-    assert events[0]["summary"].startswith("Obed")
+    assert events[0]["summary"].startswith("Lunch")
     assert "11:30" in events[0]["start"]
 
 
@@ -273,12 +273,12 @@ async def test_parent_two_children(hass: HomeAssistant, fake_api) -> None:
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "all_children_configured"
 
-    janko = hass.states.get("binary_sensor.jedalen_janko_hrasko_lunch_ordered_tomorrow")
-    marienka = hass.states.get("binary_sensor.jedalen_marienka_hraskova_lunch_ordered_tomorrow")
+    janko = hass.states.get("binary_sensor.edupage_janko_hrasko_lunch_ordered_tomorrow")
+    marienka = hass.states.get("binary_sensor.edupage_marienka_hraskova_lunch_ordered_tomorrow")
     assert janko is not None and marienka is not None
     if dt_util.now().date().weekday() < 4:
-        assert hass.states.get("sensor.jedalen_janko_hrasko_lunch_today").attributes["ordered_menu"] == "A"
-        assert hass.states.get("binary_sensor.jedalen_marienka_hraskova_lunch_ordered_today").state == "off"
+        assert hass.states.get("sensor.edupage_janko_hrasko_lunch_today").attributes["ordered_menu"] == "A"
+        assert hass.states.get("binary_sensor.edupage_marienka_hraskova_lunch_ordered_today").state == "off"
 
     # services must name the entry when two are loaded
     day = dt_util.now().date() + timedelta(days=1)

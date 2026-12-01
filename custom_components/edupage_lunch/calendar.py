@@ -10,7 +10,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from .api import MealInfo
-from .const import MEAL_LABELS_SK
+from .const import CALENDAR_TEXTS
 from .coordinator import EdupageLunchConfigEntry, EdupageLunchCoordinator
 from .entity import EdupageLunchEntity
 
@@ -25,10 +25,10 @@ async def async_setup_entry(
     async_add_entities([EdupageLunchCalendar(entry.runtime_data)])
 
 
-def _event(meal: MealInfo) -> CalendarEvent:
-    label = MEAL_LABELS_SK.get(meal.kind, meal.kind)
+def _event(meal: MealInfo, texts: dict[str, str]) -> CalendarEvent:
+    label = texts.get(meal.kind, meal.kind)
     if meal.is_signed_off:
-        label += " (odhlásený)"
+        label += f" ({texts['signed_off']})"
     elif meal.ordered:
         label += f" ({meal.ordered})"
 
@@ -36,7 +36,7 @@ def _event(meal: MealInfo) -> CalendarEvent:
     for item in meal.items:
         prefix = f"{item.number}: " if item.number else ""
         marker = " ✔" if item.number and item.number == meal.ordered else ""
-        extra = f" [alergény: {item.allergens}]" if item.allergens else ""
+        extra = f" [{texts['allergens']}: {item.allergens}]" if item.allergens else ""
         lines.append(f"{prefix}{item.name}{marker}{extra}")
     description = "\n".join(lines) or None
 
@@ -69,8 +69,10 @@ class EdupageLunchCalendar(EdupageLunchEntity, CalendarEntity):
     def _events(self) -> list[CalendarEvent]:
         if not self.coordinator.data:
             return []
+        lang = (self.hass.config.language or "en").split("-")[0]
+        texts = CALENDAR_TEXTS.get(lang, CALENDAR_TEXTS["en"])
         events = [
-            _event(meal)
+            _event(meal, texts)
             for day in sorted(self.coordinator.data)
             for meal in self.coordinator.data[day].meals.values()
         ]

@@ -21,9 +21,10 @@ class EdupageLunchEntity(CoordinatorEntity[EdupageLunchCoordinator]):
         self._attr_unique_id = f"{entry.entry_id}_{key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
-            name=f"Jedáleň {who}",
+            translation_key="lunch",
+            translation_placeholders={"name": who},
             manufacturer="aSc EduPage",
-            model="Jedálny lístok",
+            model="School lunch menu",
             entry_type=DeviceEntryType.SERVICE,
             configuration_url=f"https://{entry.data[CONF_SUBDOMAIN]}.edupage.org/menu/",
         )

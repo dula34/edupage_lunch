@@ -1,6 +1,6 @@
 {
   "domain": "edupage_lunch",
-  "name": "EduPage jedálny lístok",
+  "name": "EduPage School Lunch",
   "codeowners": [
     "@dula34"
   ],
@@ -15,5 +15,5 @@
   "requirements": [
     "edupage_api==0.14.1"
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

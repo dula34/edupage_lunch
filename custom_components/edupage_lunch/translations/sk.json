@@ -157,5 +157,10 @@
         }
       }
     }
+  },
+  "device": {
+    "lunch": {
+      "name": "Jedáleň {name}"
+    }
   }
 }

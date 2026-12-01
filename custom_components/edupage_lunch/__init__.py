@@ -1,4 +1,4 @@
-"""EduPage jedálny lístok – Home Assistant integration."""
+"""EduPage School Lunch – Home Assistant integration."""
 
 from __future__ import annotations
 
