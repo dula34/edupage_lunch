@@ -1,0 +1,161 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EduPage jedálny lístok",
+        "description": "Prihlás sa EduPage účtom (žiak alebo účet stravníka).",
+        "data": {
+          "subdomain": "Subdoména školy",
+          "username": "Používateľské meno",
+          "password": "Heslo"
+        },
+        "data_description": {
+          "subdomain": "Napr. `mojaskola` pre https://mojaskola.edupage.org (akceptuje aj celú URL)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Znovu prihlásiť EduPage",
+        "description": "Zadaj nové heslo pre {username} na {subdomain}.edupage.org.",
+        "data": {
+          "password": "Heslo"
+        }
+      },
+      "child": {
+        "title": "Vyber dieťa",
+        "description": "Toto je rodičovský účet. Vyber dieťa, ktorého obedy sa majú zobrazovať. Pre ďalšie dieťa pridaj integráciu znova.",
+        "data": {
+          "child_id": "Dieťa"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nesprávne meno alebo heslo.",
+      "two_factor": "Účet vyžaduje dvojfaktorové overenie, ktoré nie je podporované.",
+      "captcha": "EduPage vyžaduje captchu. Prihlás sa raz v prehliadači, počkaj pár minút a skús znova.",
+      "cannot_connect": "Nedá sa pripojiť k EduPage.",
+      "invalid_subdomain": "Neplatná subdoména školy.",
+      "unknown": "Neočakávaná chyba.",
+      "no_children": "Na rodičovskom účte sa nenašli žiadne deti."
+    },
+    "abort": {
+      "already_configured": "Tento účet je už nakonfigurovaný.",
+      "reauth_successful": "Opätovné prihlásenie prebehlo úspešne.",
+      "all_children_configured": "Všetky deti tohto účtu sú už nakonfigurované."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavenia",
+        "data": {
+          "days_ahead": "Počet dní dopredu",
+          "scan_interval_minutes": "Interval aktualizácie"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "lunch_today": {
+        "name": "Obed dnes"
+      },
+      "lunch_tomorrow": {
+        "name": "Obed zajtra"
+      },
+      "lunch_next": {
+        "name": "Najbližší obed"
+      },
+      "snack_today": {
+        "name": "Desiata dnes"
+      },
+      "afternoon_snack_today": {
+        "name": "Olovrant dnes"
+      },
+      "menu_overview": {
+        "name": "Prehľad jedálneho lístka"
+      }
+    },
+    "binary_sensor": {
+      "lunch_ordered_today": {
+        "name": "Obed dnes objednaný"
+      },
+      "lunch_ordered_tomorrow": {
+        "name": "Obed zajtra objednaný"
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Jedálny lístok"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "Nenašiel sa žiadny načítaný EduPage účet."
+    },
+    "entry_ambiguous": {
+      "message": "Je načítaných viac EduPage účtov – zadaj config_entry_id."
+    }
+  },
+  "selector": {
+    "meal": {
+      "options": {
+        "snack": "Desiata",
+        "lunch": "Obed",
+        "afternoon_snack": "Olovrant"
+      }
+    }
+  },
+  "services": {
+    "order_meal": {
+      "name": "Objednať jedlo",
+      "description": "Objedná menu (A, B, … alebo 1, 2, …) na zadaný deň.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Účet",
+          "description": "Potrebné len pri viacerých účtoch."
+        },
+        "date": {
+          "name": "Dátum",
+          "description": "Deň jedla."
+        },
+        "meal": {
+          "name": "Jedlo",
+          "description": "Ktoré jedlo (predvolene obed)."
+        },
+        "menu": {
+          "name": "Menu",
+          "description": "Písmeno menu (A–H) alebo číslo (1–8)."
+        }
+      }
+    },
+    "sign_off_meal": {
+      "name": "Odhlásiť jedlo",
+      "description": "Odhlási jedlo na zadaný deň.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Účet",
+          "description": "Potrebné len pri viacerých účtoch."
+        },
+        "date": {
+          "name": "Dátum",
+          "description": "Deň jedla."
+        },
+        "meal": {
+          "name": "Jedlo",
+          "description": "Ktoré jedlo (predvolene obed)."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Obnoviť",
+      "description": "Okamžite načíta jedálny lístok z EduPage.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Účet",
+          "description": "Potrebné len pri viacerých účtoch."
+        }
+      }
+    }
+  }
+}

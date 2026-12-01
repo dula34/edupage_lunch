@@ -1,0 +1,161 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EduPage lunch menu",
+        "description": "Log in with your EduPage account (student or the boarder's account).",
+        "data": {
+          "subdomain": "School subdomain",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "subdomain": "E.g. `myschool` for https://myschool.edupage.org (full URL also accepted)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate EduPage",
+        "description": "Enter a new password for {username} at {subdomain}.edupage.org.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "child": {
+        "title": "Select child",
+        "description": "This is a parent account. Pick the child whose lunches this entry should show. Add the integration again for another child.",
+        "data": {
+          "child_id": "Child"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid username or password.",
+      "two_factor": "This account requires two-factor authentication, which is not supported.",
+      "captcha": "EduPage requires a captcha. Log in once in a browser, wait a few minutes and try again.",
+      "cannot_connect": "Cannot connect to EduPage.",
+      "invalid_subdomain": "Invalid school subdomain.",
+      "unknown": "Unexpected error.",
+      "no_children": "No children found on this parent account."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Re-authentication successful.",
+      "all_children_configured": "All children of this account are already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "days_ahead": "Days to fetch ahead",
+          "scan_interval_minutes": "Update interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "lunch_today": {
+        "name": "Lunch today"
+      },
+      "lunch_tomorrow": {
+        "name": "Lunch tomorrow"
+      },
+      "lunch_next": {
+        "name": "Next lunch"
+      },
+      "snack_today": {
+        "name": "Snack today"
+      },
+      "afternoon_snack_today": {
+        "name": "Afternoon snack today"
+      },
+      "menu_overview": {
+        "name": "Menu overview"
+      }
+    },
+    "binary_sensor": {
+      "lunch_ordered_today": {
+        "name": "Lunch ordered today"
+      },
+      "lunch_ordered_tomorrow": {
+        "name": "Lunch ordered tomorrow"
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Menu"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "No loaded EduPage lunch entry found."
+    },
+    "entry_ambiguous": {
+      "message": "Multiple EduPage lunch entries are loaded; specify config_entry_id."
+    }
+  },
+  "selector": {
+    "meal": {
+      "options": {
+        "snack": "Snack",
+        "lunch": "Lunch",
+        "afternoon_snack": "Afternoon snack"
+      }
+    }
+  },
+  "services": {
+    "order_meal": {
+      "name": "Order meal",
+      "description": "Order a menu (A, B, … or 1, 2, …) for the given day.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Needed only when more accounts are configured."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Day of the meal."
+        },
+        "meal": {
+          "name": "Meal",
+          "description": "Which meal (default lunch)."
+        },
+        "menu": {
+          "name": "Menu",
+          "description": "Menu letter (A–H) or number (1–8)."
+        }
+      }
+    },
+    "sign_off_meal": {
+      "name": "Sign off meal",
+      "description": "Cancel the meal for the given day.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Needed only when more accounts are configured."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Day of the meal."
+        },
+        "meal": {
+          "name": "Meal",
+          "description": "Which meal (default lunch)."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Refresh",
+      "description": "Fetch the menu from EduPage now.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Needed only when more accounts are configured."
+        }
+      }
+    }
+  }
+}

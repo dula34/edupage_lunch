@@ -1,0 +1,2 @@
+pytest-homeassistant-custom-component
+edupage_api==0.14.1

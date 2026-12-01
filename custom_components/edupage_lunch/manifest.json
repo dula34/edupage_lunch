@@ -1,0 +1,19 @@
+{
+  "domain": "edupage_lunch",
+  "name": "EduPage jedálny lístok",
+  "codeowners": [
+    "@dula34"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/dula34/edupage_lunch",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/dula34/edupage_lunch/issues",
+  "loggers": [
+    "edupage_api"
+  ],
+  "requirements": [
+    "edupage_api==0.14.1"
+  ],
+  "version": "1.1.0"
+}

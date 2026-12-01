@@ -1,0 +1,58 @@
+order_meal:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: edupage_lunch
+    date:
+      required: true
+      example: "2026-12-03"
+      selector:
+        date:
+    meal:
+      required: false
+      default: lunch
+      selector:
+        select:
+          translation_key: meal
+          options:
+            - snack
+            - lunch
+            - afternoon_snack
+    menu:
+      required: true
+      example: "A"
+      selector:
+        text:
+
+sign_off_meal:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: edupage_lunch
+    date:
+      required: true
+      example: "2026-12-03"
+      selector:
+        date:
+    meal:
+      required: false
+      default: lunch
+      selector:
+        select:
+          translation_key: meal
+          options:
+            - snack
+            - lunch
+            - afternoon_snack
+
+refresh:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: edupage_lunch
