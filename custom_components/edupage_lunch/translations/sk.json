@@ -10,7 +10,7 @@
           "password": "Heslo"
         },
         "data_description": {
-          "subdomain": "Napr. `mojaskola` pre https://mojaskola.edupage.org (akceptuje aj celú URL)."
+          "subdomain": "Napr. `mojaskola`, ak škola beží na mojaskola.edupage.org (akceptuje aj celú adresu)."
         }
       },
       "reauth_confirm": {

@@ -10,7 +10,7 @@
           "password": "Password"
         },
         "data_description": {
-          "subdomain": "E.g. `myschool` for https://myschool.edupage.org (full URL also accepted)."
+          "subdomain": "E.g. `myschool` if your school runs at myschool.edupage.org (full address also accepted)."
         }
       },
       "reauth_confirm": {
